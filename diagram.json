@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "author": "Practical Work 3",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 120, "left": 0, "attrs": {} },
+    { "type": "wokwi-lcd2004", "id": "lcd1", "top": -180, "left": 40, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -20, "left": -220, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servoHeat", "top": 40, "left": 260, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servoFan", "top": 40, "left": -220, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 60, "left": 20, "attrs": { "color": "yellow" } },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 60,
+      "left": 140,
+      "attrs": { "label": "MODE" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 110,
+      "left": 140,
+      "attrs": { "value": "10000" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 134.7, "left": 522.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "uno:5V", "lcd1:VCC", "red", [ "v-60" ] ],
+    [ "uno:GND.1", "lcd1:GND", "black", [ "v-60" ] ],
+    [ "uno:A4", "lcd1:SDA", "green", [ "v-120", "h100" ] ],
+    [ "uno:A5", "lcd1:SCL", "green", [ "v-130", "h120" ] ],
+    [ "uno:5V", "pir1:VCC", "red", [ "h-220" ] ],
+    [ "uno:GND.2", "pir1:GND", "black", [ "h-220", "v40" ] ],
+    [ "uno:3", "pir1:OUT", "green", [ "h-200" ] ],
+    [ "uno:5V", "servoHeat:V+", "red", [ "h230" ] ],
+    [ "uno:GND.3", "servoHeat:GND", "black", [ "h230", "v40" ] ],
+    [ "uno:5", "servoHeat:PWM", "green", [ "h210" ] ],
+    [ "uno:5V", "servoFan:V+", "red", [ "h-230" ] ],
+    [ "uno:GND.2", "servoFan:GND", "black", [ "h-230", "v40" ] ],
+    [ "uno:6", "servoFan:PWM", "green", [ "h-210" ] ],
+    [ "uno:10", "led1:A", "green", [ "v40" ] ],
+    [ "uno:GND.1", "led1:C", "black", [ "v40" ] ],
+    [ "uno:5V", "btn1:1.l", "red", [ "v20" ] ],
+    [ "btn1:2.l", "uno:7", "green", [ "v0" ] ],
+    [ "btn1:2.l", "r1:1", "green", [ "v20" ] ],
+    [ "r1:2", "uno:GND.2", "black", [ "v20" ] ],
+    [ "dht1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "dht1:GND", "uno:GND.2", "black", [ "v0" ] ],
+    [ "dht1:SDA", "uno:2", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
